@@ -338,7 +338,7 @@ function renderCal(){
   for(var d=1;d<=dim;d++){var k=String(d).padStart(2,"0"),x=day[k],ds=pre+"-"+k,c="cd";
     if(x&&x.pl)c+=x.amt>0?" w":x.amt<0?" l":"";if(ds===td)c+=" td";if(ds===csel)c+=" on";
     h+='<button type="button" class="'+c+'" data-cd="'+ds+'"><span class="dn">'+d+'</span>'+(x?(x.pl?'<span class="da">'+(x.amt===0?'0':calAmt(x.amt))+'</span>':'<span class="dg">'+x.n+' 場</span>'):'')+'</button>';}
-  h+='</div><div class="meta" style="margin-top:8px">格子裡是當天的總輸贏，點日期可看當天每一場。</div></div>';
+  h+='</div></div>';
   if(csel&&csel.slice(0,7)===pre){
     var dl=games.filter(function(g){return g.date===csel}).sort(function(a,b){return a.id<b.id?-1:1});
     var dm=0,dp=0;dl.forEach(function(g){g.players.forEach(function(p){if(p.n===cwho){dm+=p.amt;dp++}})});
