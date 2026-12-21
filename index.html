@@ -15,6 +15,7 @@
 :root[data-theme="dark"]{--bg:#1b4350;--card:#245263;--tx:#f4f1e8;--mu:#b4cdd2;--bd:#386a78;--ac:#e8c26a;--win:#9be8b8;--lose:#ffa987}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 var(--ff,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif)}button,input,select,textarea{font-family:inherit}html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}.ctg{position:absolute;top:10px;right:56px;width:30px;height:25px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:1px solid var(--bd);border-radius:12px;color:var(--mu);background:var(--bg);cursor:pointer}.ctg svg{transition:transform .2s}.dc.col .ctg svg{transform:rotate(180deg)}.dc.col>*:not(h2):not(.dh):not(.ctg){display:none!important}.dc.col h2{margin-bottom:0!important}@media(prefers-reduced-motion:reduce){.ctg svg{transition:none}}.ffl{display:grid;gap:6px}.ffl .ffn{display:flex;justify-content:space-between;align-items:baseline;gap:10px;width:100%}.ffl .ffs{text-align:right;white-space:nowrap}.lsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}.lsum div{background:var(--bg);border-radius:8px;padding:8px;text-align:center}.lsum b{display:block;font-size:18px}.lsum span{font-size:12px;color:var(--mu)}.lpl{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px}.lpl .lme{font-weight:700;text-decoration:underline;text-underline-offset:3px}.lg{padding:8px 0;border-bottom:1px solid var(--bd)}.lg:last-child{border-bottom:0}.lgh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:2px}.ffl button{display:flex;flex-direction:column;align-items:stretch;gap:2px;text-align:left;padding:9px 12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:10px;cursor:pointer}.ffl button.on{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}.ffn{font-size:17px;line-height:1.35}.ffd{font-size:12px;color:var(--mu)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cal .cw{text-align:center;font-size:12px;color:var(--mu);padding:2px 0}.cal .cw.su{color:var(--lose)}.cal .cd{min-height:54px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);padding:3px 2px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;font:inherit;cursor:pointer;min-width:0}.cal .cd.e{visibility:hidden}.cal .cd .dn{font-size:13px;line-height:1.2}.cal .cd .da{font-size:11px;font-weight:700;line-height:1.15;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:clip;letter-spacing:-.3px}.cal .cd .dg{font-size:10px;color:var(--mu);line-height:1}.cal .cd.w{background:color-mix(in srgb,var(--win) 20%,var(--bg));border-color:color-mix(in srgb,var(--win) 55%,var(--bd))}.cal .cd.w .da{color:var(--win)}.cal .cd.l{background:color-mix(in srgb,var(--lose) 18%,var(--bg));border-color:color-mix(in srgb,var(--lose) 50%,var(--bd))}.cal .cd.l .da{color:var(--lose)}.cal .cd.td .dn{background:var(--ac);color:var(--act);border-radius:10px;padding:0 6px;font-weight:700}.cal .cd.on{box-shadow:0 0 0 2px var(--tx)}.cnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.cnav b{font-size:17px}.cnav .pm{height:34px}
 .wrap{max-width:760px;margin:0 auto;padding:14px}
 h1{font-size:20px;margin:6px 0 12px}
 nav{display:flex;gap:4px;margin-bottom:12px}
@@ -52,7 +53,7 @@ th{color:var(--mu);font-weight:500;font-size:12px}
 span.t{cursor:default}
 .wl{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.wi{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px}
 .tag{font-size:10px;background:var(--ac);color:var(--act);border-radius:4px;padding:0 4px;font-weight:600}.dim{opacity:.4}
-.hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.hd h1{margin:6px 0;display:flex;align-items:center;gap:2px;min-width:0}.icob{background:none;border:0;padding:0 6px 0 0;margin:0;font-size:inherit;line-height:1;cursor:pointer;color:inherit;display:inline-flex;align-items:center}.icob img{width:1.25em;height:1.25em;border-radius:5px;object-fit:cover;display:block}.pen{background:none;border:0;color:var(--mu);padding:4px;margin-left:2px;cursor:pointer;display:inline-flex;align-items:center}.pen:hover{color:var(--ac)}.gear{display:inline-flex;align-items:center;justify-content:center;align-self:stretch;padding:4px 9px}.gear.on{background:var(--ac);color:var(--act);border-color:var(--ac)}.dhb{font-size:12px;padding:3px 9px;border:1px solid var(--bd);border-radius:12px;color:var(--mu);background:var(--bg);cursor:pointer;white-space:nowrap}.dhb.on{background:var(--ac);color:var(--act);border-color:var(--ac);font-weight:600}.icg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.icg button{width:42px;height:42px;font-size:24px;line-height:1;border:1px solid var(--bd);background:var(--bg);border-radius:8px;cursor:pointer;padding:0}.icg button.on{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.hd h1{margin:6px 0;display:flex;align-items:center;gap:2px;min-width:0}.icob{background:none;border:0;padding:0 6px 0 0;margin:0;font-size:inherit;line-height:1;cursor:pointer;color:inherit;display:inline-flex;align-items:center}.icob img{width:1.25em;height:1.25em;border-radius:5px;object-fit:cover;display:block}.pen{background:none;border:0;color:var(--mu);padding:4px;margin-left:2px;cursor:pointer;display:inline-flex;align-items:center}.pen:hover{color:var(--ac)}.gear{display:inline-flex;align-items:center;justify-content:center;align-self:stretch;padding:4px 9px}.gear.on{background:var(--ac);color:var(--act);border-color:var(--ac)}.addb{gap:4px;padding:4px 11px;font-size:14px}.dhb{font-size:12px;padding:3px 9px;border:1px solid var(--bd);border-radius:12px;color:var(--mu);background:var(--bg);cursor:pointer;white-space:nowrap}.dhb.on{background:var(--ac);color:var(--act);border-color:var(--ac);font-weight:600}.icg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.icg button{width:42px;height:42px;font-size:24px;line-height:1;border:1px solid var(--bd);background:var(--bg);border-radius:8px;cursor:pointer;padding:0}.icg button.on{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}
 .rl{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.rc{display:inline-flex;border:1px solid var(--bd);border-radius:16px;overflow:hidden}.rc button{background:none;border:0;color:var(--tx);padding:5px 10px;font-size:14px;cursor:pointer}.rc button+button{padding:5px 9px;color:var(--mu);border-left:1px solid var(--bd)}
 #ttl[contenteditable=true]{outline:2px solid var(--ac);border-radius:6px;padding:0 6px}
 .sw{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.swb{width:30px;height:30px;border-radius:50%;border:2px solid var(--bd);cursor:pointer;padding:0}.swb.on{border-color:var(--card);box-shadow:0 0 0 3px var(--tx)}.opt{border-top:1px solid var(--bd);padding:10px 0}.opt:first-of-type{border-top:0}
@@ -70,10 +71,10 @@ span.t{cursor:default}
 </head>
 <body>
 <div class="wrap">
-<div class='hd'><h1><button type='button' id='ico' class='icob' title='點擊更換圖示' aria-label='更換圖示'>🀄</button><span id='ttl'>麻將記錄</span><button type='button' id='ed' class='pen' title='改名稱' aria-label='改名稱'><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button></h1><div class='row'><button class='btn sec sm' id='pal'>🎨 配色</button><button class='btn sec sm gear' id='gear' type='button' title='設定' aria-label='設定'><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+<div class='hd'><h1><button type='button' id='ico' class='icob' title='點擊更換圖示' aria-label='更換圖示'>🀄</button><span id='ttl'>麻將記錄</span><button type='button' id='ed' class='pen' title='改名稱' aria-label='改名稱'><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button></h1><div class='row'><button class='btn sec sm gear addb on' id='addt' type='button' data-t='add'><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>新增</span></button><button class='btn sec sm gear' id='pal' type='button' title='配色' aria-label='配色'><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a10 10 0 1 1 10-10c0 2.8-2.2 4-4 4h-2.2a1.8 1.8 0 0 0-1.3 3.1c.4.4.5.9.5 1.4 0 .8-.7 1.5-1.5 1.5Z"/><circle cx="13.5" cy="6.5" r="1.1" fill="currentColor"/><circle cx="17.5" cy="10.5" r="1.1" fill="currentColor"/><circle cx="8.5" cy="7.5" r="1.1" fill="currentColor"/><circle cx="6.5" cy="12.5" r="1.1" fill="currentColor"/></svg></button><button class='btn sec sm gear' id='gear' type='button' title='設定' aria-label='設定'><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
 <div id='iconp' class='card' style='display:none'></div>
 <div id='theme' class='card' style='display:none'></div>
-<nav><button data-t="add" class="on">新增戰績</button><button data-t="list">紀錄</button><button data-t="stat">分析</button><button data-t="fate">玄學</button><button data-t="tenpai">聽牌計算機</button></nav>
+<nav><button data-t="cal">月曆</button><button data-t="list">紀錄</button><button data-t="stat">分析</button><button data-t="fate">玄學</button><button data-t="tenpai">計算機</button></nav>
 
 <section id="add">
 <div class="card">
@@ -102,6 +103,8 @@ span.t{cursor:default}
 </section>
 
 <section id="list" style="display:none"></section>
+
+<section id="cal" style="display:none"></section>
 
 <section id="stat" style="display:none"></section>
 
@@ -315,13 +318,49 @@ function renderStat(){
     ms.size=q?Math.min(Math.max(m.length,2),6):1;};
   sr.onkeydown=function(e){if(e.key==="Enter"&&ms.options.length&&ms.options[0].value){e.preventDefault();me=ms.options[0].value;persist();renderStat();}};
 }
+var cy=0,cm=0,csel="",cwho="";
+function calAmt(n){var a=Math.abs(n),sg=n>0?"+":n<0?"-":"";if(a>=100000)return sg+Math.round(a/10000)+"萬";if(a>=10000)return sg+(Math.round(a/1000)/10)+"萬";return sg+a.toLocaleString("en-US");}
+function renderCal(){
+  var el=$("cal");
+  if(!cy){var t=new Date();cy=t.getFullYear();cm=t.getMonth()+1;}
+  var nset={};games.forEach(function(g){g.players.forEach(function(p){nset[p.n]=1})});
+  var nl=defSort(Object.keys(nset));
+  if(!cwho||!nset[cwho])cwho=nset[me]?me:(nset[SELF]?SELF:(nl[0]||""));
+  var pre=cy+"-"+String(cm).padStart(2,"0"),day={};
+  games.forEach(function(g){var d=g.date||"";if(d.slice(0,7)!==pre)return;var k=d.slice(8,10);if(!day[k])day[k]={n:0,amt:0,pl:0};day[k].n++;g.players.forEach(function(p){if(p.n===cwho){day[k].amt+=p.amt;day[k].pl++;}})});
+  var tot=0,pd=0,wd=0,ld=0,gn=0;Object.keys(day).forEach(function(k){gn+=day[k].n;if(day[k].pl){pd++;tot+=day[k].amt;if(day[k].amt>0)wd++;else if(day[k].amt<0)ld++;}});
+  var first=new Date(cy,cm-1,1).getDay(),dim=new Date(cy,cm,0).getDate(),td=today();
+  var h='<div class="card"><div class="cnav"><button type="button" class="pm" id="cprev" aria-label="上個月">‹</button><b>'+cy+' 年 '+cm+' 月</b><button type="button" class="pm" id="cnext" aria-label="下個月">›</button></div>';
+  h+='<div class="grid" style="margin-bottom:10px"><div><label>顯示誰的輸贏</label><select id="cwho">'+nl.map(function(n){return '<option value="'+esc(n)+'"'+(n===cwho?' selected':'')+'>'+esc(n)+'</option>'}).join("")+'</select></div><div style="display:flex;align-items:flex-end"><button type="button" class="btn sec sm" id="ctoday" style="width:100%;height:40px">回到本月</button></div></div>';
+  h+='<div class="lsum"><div><b>'+gn+'</b><span>場</span></div><div><b>'+(pd?wd+' / '+ld:'—')+'</b><span>贏 / 輸 天數</span></div><div><b class="'+cls(tot)+'">'+(pd?money(tot):'—')+'</b><span>本月輸贏</span></div></div>';
+  h+='<div class="cal">'+["日","一","二","三","四","五","六"].map(function(w,i){return '<div class="cw'+(i===0?' su':'')+'">'+w+'</div>'}).join("");
+  for(var i=0;i<first;i++)h+='<div class="cd e"></div>';
+  for(var d=1;d<=dim;d++){var k=String(d).padStart(2,"0"),x=day[k],ds=pre+"-"+k,c="cd";
+    if(x&&x.pl)c+=x.amt>0?" w":x.amt<0?" l":"";if(ds===td)c+=" td";if(ds===csel)c+=" on";
+    h+='<button type="button" class="'+c+'" data-cd="'+ds+'"><span class="dn">'+d+'</span>'+(x?(x.pl?'<span class="da">'+(x.amt===0?'0':calAmt(x.amt))+'</span>':'<span class="dg">'+x.n+' 場</span>'):'')+'</button>';}
+  h+='</div><div class="meta" style="margin-top:8px">格子裡是當天的總輸贏，點日期可看當天每一場。</div></div>';
+  if(csel&&csel.slice(0,7)===pre){
+    var dl=games.filter(function(g){return g.date===csel}).sort(function(a,b){return a.id<b.id?-1:1});
+    var dm=0,dp=0;dl.forEach(function(g){g.players.forEach(function(p){if(p.n===cwho){dm+=p.amt;dp++}})});
+    h+='<div class="card"><h2>'+esc(csel)+(dl.length?' · '+dl.length+' 場'+(dp?' · '+esc(cwho)+' <span class="'+cls(dm)+'">'+money(dm)+'</span>':''):'')+'</h2>'+(dl.length?dl.map(function(g){
+      return '<div class="g"><div class="row" style="justify-content:space-between"><b>'+esc(g.loc||"未填地點")+'</b><span><button class="btn sec sm" data-ce="'+g.id+'">編輯</button></span></div>'+
+      '<div class="meta">'+g.base+'/'+g.tai+(g.rounds?' · '+g.rounds+'將':'')+' · '+esc(g.flower)+(g.mixed?' · 混打':'')+' · 東錢/台費：'+(g.fee==null||g.fee===''?'無':g.fee)+'</div>'+(g.note?'<div class="meta">📝 '+esc(g.note)+'</div>':'')+
+      '<div class="pl">'+g.players.map(function(p){return '<div>'+esc(p.n)+' <span class="'+cls(p.amt)+'">'+money(p.amt)+'</span></div>'}).join('')+'</div></div>'}).join(""):'<div class="meta">這天沒有紀錄。</div>')+'</div>';}
+  el.innerHTML=h;
+  $("cprev").onclick=function(){cm--;if(cm<1){cm=12;cy--;}renderCal();};
+  $("cnext").onclick=function(){cm++;if(cm>12){cm=1;cy++;}renderCal();};
+  $("ctoday").onclick=function(){var t=new Date();cy=t.getFullYear();cm=t.getMonth()+1;csel=today();renderCal();};
+  $("cwho").onchange=function(){cwho=this.value;renderCal();};
+  [].forEach.call(el.querySelectorAll("[data-cd]"),function(b){b.onclick=function(){csel=csel===b.dataset.cd?"":b.dataset.cd;renderCal();}});
+  [].forEach.call(el.querySelectorAll("[data-ce]"),function(b){b.onclick=function(){edit(b.dataset.ce)}});
+}
 function show(t){
-  tab=t;["add","list","stat","tenpai","manage","fate"].forEach(function(x){$(x).style.display=x===t?"":"none"});
-  [].forEach.call(document.querySelectorAll("nav button"),function(b){b.classList.toggle("on",b.dataset.t===t)});$("gear").classList.toggle("on",t==="manage");
-  if(t==="list")renderList();if(t==="stat")renderStat();if(t==="tenpai")renderTp();if(t==="fate")renderFate();if(t==="manage"){mg.ed=null;mg.merge="";mg.msg="";renderMg();}
+  tab=t;["add","list","cal","stat","tenpai","manage","fate"].forEach(function(x){$(x).style.display=x===t?"":"none"});
+  [].forEach.call(document.querySelectorAll("nav button"),function(b){b.classList.toggle("on",b.dataset.t===t)});$("gear").classList.toggle("on",t==="manage");$("addt").classList.toggle("on",t==="add");
+  if(t==="list")renderList();if(t==="cal")renderCal();if(t==="stat")renderStat();if(t==="tenpai")renderTp();if(t==="fate")renderFate();if(t==="manage"){mg.ed=null;mg.merge="";mg.msg="";renderMg();}
 }
 [].forEach.call(document.querySelectorAll("nav button"),function(b){b.onclick=function(){show(b.dataset.t)}});
-$("fee").oninput=updSum;$("feex").onchange=updSum;$("save").onclick=save;$("cancel").onclick=function(){resetForm(true);};
+$("addt").onclick=function(){show("add")};$("fee").oninput=updSum;$("feex").onchange=updSum;$("save").onclick=save;$("cancel").onclick=function(){resetForm(true);};
 var CSVH=["類型","紀錄ID","日期","地點","底","台","將數","花","混打","台費","台費另計","備註","牌咖","輸贏"];
 function bkSettings(){var u={};["title","fs","ff","col","lo","order","ordv","mgo","inx","fo","icon","c","expf","hi"].forEach(function(k){if(ui[k]!==undefined&&ui[k]!==null)u[k]=ui[k]});
   return {ui:u,fate:{sex:fate.sex,bt:fate.bt,y:fate.y,m:fate.m,d:fate.d}};}
