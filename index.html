@@ -19,6 +19,7 @@ body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 var(--ff,-apple
 .shd{display:flex;align-items:center;gap:8px;margin:8px 0 2px;font-size:12px;color:var(--mu)}.shd input[type=range]{flex:1;min-width:0;height:22px;padding:0;border:1px solid var(--bd);border-radius:11px;-webkit-appearance:none;appearance:none}.shd input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid #333;box-shadow:0 1px 3px rgba(0,0,0,.4)}.shd input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid #333}
 .rmod{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:60;padding:20px}.rmod .card{max-width:360px;width:100%;text-align:center;margin:0}.rmod h2{font-size:18px}.rmod .bt{display:flex;flex-direction:column;gap:8px;margin-top:14px}.rmod .big{font-size:30px;font-weight:700;margin:4px 0}.lmb{height:12px;border-radius:6px;background:var(--ib,var(--bg));border:1px solid var(--bd);overflow:hidden;margin:6px 0 4px}.lmb i{display:block;height:100%;border-radius:6px}.limc h2{min-height:27px;margin-bottom:4px!important}.limc .lsm{display:none;font-size:14px;font-weight:600}.limc.col .lsm{display:inline}.limc .btn.limeb{position:absolute;top:10px;right:84px;width:30px;height:25px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--bd);border-radius:12px;color:var(--imu,var(--mu));background:var(--ib,var(--bg))}.cnav{display:inline-flex;align-items:center;gap:10px}.cnav b{font-size:17px;min-width:7.5em;text-align:center}.cnav .pm{height:30px;padding:0 10px}.lmr{margin:4px 0 12px}.lmr:last-of-type{margin-bottom:4px}.lmh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.lmh b{font-size:15px}.lmt{font-size:13px}.lmw{color:var(--lose);font-weight:700}
 header .btn.sec.gear:not(.on),.btn.sec.gear:not(.on){background:var(--ib,var(--bg));color:var(--it,var(--tx))}.dc .ctg,.dc .dh{background:var(--ib,var(--bg));color:var(--imu,var(--mu))}
+.gib{display:inline-flex;gap:6px;flex:none}.btn.ib{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:34px;height:30px;padding:0 8px;color:var(--mu)}.btn.ib.arm{background:var(--lose);border-color:var(--lose);color:#fff;font-size:13px}
 .wrap{max-width:760px;margin:0 auto;padding:14px}
 h1{font-size:20px;margin:6px 0 12px}
 nav{display:flex;gap:4px;margin-bottom:12px}
@@ -31,7 +32,7 @@ nav button.on{background:var(--ac);color:var(--act);font-weight:600;border-color
 label{display:block;font-size:12px;color:var(--mu);margin-bottom:3px}
 input[type=date]{min-width:0;max-width:100%;height:40px;-webkit-appearance:none;appearance:none;text-align:left}input::-webkit-date-and-time-value{text-align:left;min-height:1.2em}input,select,textarea{width:100%;min-width:0;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--ib,var(--bg));color:var(--it,var(--tx));color-scheme:var(--ics,inherit);font-size:15px}
 .chk{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--tx);padding:9px 0;margin:0}.chk input{width:auto}
-.mh{margin:14px 0 6px;padding:5px 10px;border-left:4px solid var(--ac);background:var(--bg);font-weight:700;border-radius:4px}.mh:first-child{margin-top:0}.mh span{font-weight:400;color:var(--mu);font-size:13px}
+.mh{margin:14px 0 6px;padding:5px 10px;border-left:4px solid var(--ac);background:var(--ib,var(--bg));color:var(--it,var(--tx));--mu:var(--imu);font-weight:700;border-radius:4px}.mh:first-child{margin-top:0}.mh span{font-weight:400;color:var(--mu);font-size:13px}
 .pm{padding:0 11px;height:38px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;font-size:17px;cursor:pointer}
 .prow{display:grid;grid-template-columns:.7fr 1.2fr .9fr auto;gap:6px;margin-bottom:8px;align-items:start}.prow input[type=search]{-webkit-appearance:none;appearance:none}
 .btn{padding:10px 16px;border:0;border-radius:10px;background:var(--ac);color:var(--act);font-weight:600;font-size:15px;cursor:pointer}
@@ -119,8 +120,8 @@ span.t{cursor:default}
 
 <div class="card"><div class="row">
 <select id="expf" style="width:auto;height:31px;padding:0 8px;font-size:13px" aria-label="匯出格式"><option value="json">JSON 檔</option><option value="csv">CSV 檔（Excel）</option></select>
-<button class="btn sec sm" id="exp">匯出備份</button>
-<button class="btn sec sm" id="imp">匯入備份</button>
+<button class="btn sec sm" id="exp">匯出</button>
+<button class="btn sec sm" id="imp">匯入</button>
 <input type="file" id="file" accept=".json,.csv,application/json,text/csv" style="display:none">
 <span class="meta">資料存在這個瀏覽器，換裝置請先匯出。JSON 和 CSV 都包含全部紀錄、名單和設定，選哪個都能完整搬家；CSV 還能用 Excel 開啟。匯入會合併到現有紀錄，不會覆蓋；設定會換成檔案裡的。</span><div class="meta" id="msg" style="width:100%"></div></div></div>
 </div>
@@ -237,7 +238,7 @@ function renderList(){
     var k=(g.date||"").slice(0,7),hd="";
     if(k!==last){last=k;var cnt=s.filter(function(x){return (x.date||"").slice(0,7)===k}).length;hd='<div class="mh">'+mlab(k)+' <span>· '+cnt+' 場</span></div>';}
     return hd+'<div class="g"><div class="row" style="justify-content:space-between"><b>'+esc(g.date)+' · '+esc(g.loc||"未填地點")+'</b>'+
-    '<span><button class="btn sec sm" data-e="'+g.id+'">編輯</button> <button class="btn sec sm" data-d="'+g.id+'">刪除</button></span></div>'+
+    '<span class="gib"><button class="btn sec sm ib" data-e="'+g.id+'" title="編輯" aria-label="編輯">'+PEN+'</button><button class="btn sec sm ib" data-d="'+g.id+'" title="刪除" aria-label="刪除">'+TRASH+'</button></span></div>'+
     '<div class="meta">'+g.base+'/'+g.tai+(g.rounds?' · '+g.rounds+'將':'')+' · '+esc(g.flower)+(g.mixed?' · 混打':'')+' · 東錢/台費：'+(g.fee==null||g.fee===''?'無':g.fee)+'</div>'+(g.note?'<div class="meta">📝 '+esc(g.note)+'</div>':'')+
     '<div class="pl">'+g.players.map(function(p){return esc(p.n)+' <span class="'+cls(p.amt)+'">'+money(p.amt)+'</span>'}).join('</div><div>').replace(/^/,'<div>')+'</div></div></div>';
   }).join("")+'</div>';
@@ -247,7 +248,7 @@ function renderList(){
   [].forEach.call(el.querySelectorAll("[data-e]"),function(b){b.onclick=function(){edit(b.dataset.e)}});
   [].forEach.call(el.querySelectorAll("[data-d]"),function(b){b.onclick=function(){
     if(b.dataset.armed){games=games.filter(function(x){return x.id!==b.dataset.d});persist();refreshLists();renderList();}
-    else{b.dataset.armed=1;b.textContent="再按一次確認";}}});
+    else{b.dataset.armed=1;b.classList.add("arm");b.innerHTML=TRASH+'<span>確認</span>';b.setAttribute("aria-label","再按一次確認刪除");}}});
 }
 function agg(rows,keyf,who){
   var m={};
@@ -347,7 +348,7 @@ function renderCal(){
     var dl=games.filter(function(g){return g.date===csel}).sort(function(a,b){return a.id<b.id?-1:1});
     var dm=0,dp=0;dl.forEach(function(g){g.players.forEach(function(p){if(p.n===cwho){dm+=p.amt;dp++}})});
     CS.cday=dcard("cday",esc(csel)+(dl.length?' · '+dl.length+' 場'+(dp?' · '+esc(cwho)+' <span class="'+cls(dm)+'">'+money(dm)+'</span>':''):''),(dl.length?dl.map(function(g){
-      return '<div class="g"><div class="row" style="justify-content:space-between"><b>'+esc(g.loc||"未填地點")+'</b><span><button class="btn sec sm" data-ce="'+g.id+'">編輯</button></span></div>'+
+      return '<div class="g"><div class="row" style="justify-content:space-between"><b>'+esc(g.loc||"未填地點")+'</b><span class="gib"><button class="btn sec sm ib" data-ce="'+g.id+'" title="編輯" aria-label="編輯">'+PEN+'</button></span></div>'+
       '<div class="meta">'+g.base+'/'+g.tai+(g.rounds?' · '+g.rounds+'將':'')+' · '+esc(g.flower)+(g.mixed?' · 混打':'')+' · 東錢/台費：'+(g.fee==null||g.fee===''?'無':g.fee)+'</div>'+(g.note?'<div class="meta">📝 '+esc(g.note)+'</div>':'')+
       '<div class="pl">'+g.players.map(function(p){return '<div>'+esc(p.n)+' <span class="'+cls(p.amt)+'">'+money(p.amt)+'</span></div>'}).join('')+'</div></div>'}).join(""):'<div class="meta">這天沒有紀錄。</div>'));}
   var co=(ui.co||[]).filter(function(k){return CS[k]});["clim","cmon","cday"].forEach(function(k){if(CS[k]&&co.indexOf(k)<0)co.push(k)});
@@ -687,8 +688,8 @@ function hiCopy(){var u=appUrl(),m=$('hiurlm');function ok(){if(m)m.textContent=
 function hiCard(){hiCss();var h=hiGet(ui.hi),o='';
     o+=urlCard();
   o+='<div class="card"><h2>選擇圖示</h2><div class="meta">請參考下方更換步驟和注意事項，務必匯出檔案備份後再更換主畫面圖示。</div>'+'<div class="hig">'+HI.map(function(x){return '<button type="button" data-a="hi" data-k="'+x[0]+'"'+((ui.hi||'0')===x[0]?' class="on"':'')+' aria-label="'+esc(x[1])+'"><img src="'+x[3]+'" alt="" loading="lazy"></button>'}).join('')+'</div></div>';
-  o+='<div class="card"><h2>更換方法</h2><div class="hih3">iPhone／iPad（Safari）</div><ol class="hist"><li>先在現在使用的主畫面 app 裡按下方的「匯出備份」，把檔案存到「檔案」App 或傳給自己。</li><li>到上面「APP網址」按「複製網址」，打開 Safari 在網址列貼上開啟，點右上角齒輪 →「主畫面圖示」，選好想要的圖示。</li><li>在 Safari 按下方的「分享」按鈕 →「加入主畫面」→「加入」。</li><li>打開新加入的 app，按「匯入備份」，選剛剛匯出的檔案，資料就回來了。</li><li>確認資料都在之後，再把舊的圖示長按 →「移除 App」→「刪除」。</li></ol>'+
-     '<div class="hih3">Android（Chrome）</div><ol class="hist"><li>先在現在使用的主畫面 app 裡「匯出備份」。</li><li>用上面的「複製網址」複製後，在 Chrome 網址列貼上開啟，到齒輪 →「主畫面圖示」選好圖示。</li><li>按右上角「⋮」→「加到主畫面」（或「安裝應用程式」）。</li><li>打開新的 app，「匯入備份」，確認資料無誤後再刪除舊圖示。</li></ol></div>';
+  o+='<div class="card"><h2>更換方法</h2><div class="hih3">iPhone／iPad（Safari）</div><ol class="hist"><li>先在現在使用的主畫面 app 裡按下方的「匯出」，把檔案存到「檔案」App 或傳給自己。</li><li>到上面「APP網址」按「複製網址」，打開 Safari 在網址列貼上開啟，點右上角齒輪 →「主畫面圖示」，選好想要的圖示。</li><li>在 Safari 按下方的「分享」按鈕 →「加入主畫面」→「加入」。</li><li>打開新加入的 app，按「匯入」，選剛剛匯出的檔案，資料就回來了。</li><li>確認資料都在之後，再把舊的圖示長按 →「移除 App」→「刪除」。</li></ol>'+
+     '<div class="hih3">Android（Chrome）</div><ol class="hist"><li>先在現在使用的主畫面 app 裡「匯出」。</li><li>用上面的「複製網址」複製後，在 Chrome 網址列貼上開啟，到齒輪 →「主畫面圖示」選好圖示。</li><li>按右上角「⋮」→「加到主畫面」（或「安裝應用程式」）。</li><li>打開新的 app，「匯入」，確認資料無誤後再刪除舊圖示。</li></ol></div>';
   o+='<div class="card"><h2>須知與注意事項</h2><ul class="hist"><li>一定要先匯出備份。主畫面 app 和瀏覽器的資料是分開存的，刪掉主畫面 app 時，裡面的紀錄會一起消失。</li><li>手機只會在「加入主畫面」的那一刻讀取圖示，之後在這裡改選，桌面上的圖示不會自己變，必須重新加入一次。</li><li>圖示要在準備加入主畫面的那個瀏覽器（iPhone 是 Safari）裡選，在舊的主畫面 app 裡選不會影響新加入的圖示。</li><li>建議先加入新的、匯入資料、確認無誤後，最後才刪除舊的，這樣中途出錯也不會遺失資料。</li><li>匯入會跳過重複的紀錄，重複匯入同一個檔案不會讓紀錄變兩份。</li><li>如果加入後圖示沒變，請把 Safari 這個網頁關掉重開，或稍等幾秒再加入一次。</li><li>這裡換的是「手機桌面上的圖示」；標題左邊的小圖示請直接點它來更換。</li></ul></div>';
   return o;}
 function hiAsk(id){var h=hiGet(id);if(!h)return;hiPend=id;hiCss();var m=document.createElement('div');m.className='himod';m.id='himod';
@@ -746,7 +747,7 @@ function counts(kind){
   return c;
 }
 function listOf(kind){return kind==='n'?roster:places}
-var TRASH='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>';
+var PEN='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';var TRASH='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>';
 function isHid(k,x){return hidden[k].indexOf(x)>=0}
 function mgCard(kind,title,ph){
   var c=counts(kind),lst=listOf(kind),names=Object.keys(c).filter(function(x){return lst.indexOf(x)>=0||!isHid(kind,x)});
