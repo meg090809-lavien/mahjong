@@ -29,7 +29,7 @@ nav button.on{background:var(--ac);color:var(--act);font-weight:600;border-color
 .card{background:var(--card);border:1px solid var(--cb);border-radius:12px;padding:14px;margin-bottom:12px}
 .card h2{font-size:16px;margin:0 0 10px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid>div{min-width:0}
-label{display:block;font-size:12px;color:var(--mu);margin-bottom:3px}
+label{display:block;font-size:15px;color:var(--mu);margin-bottom:4px}
 input[type=date]{min-width:0;max-width:100%;height:40px;-webkit-appearance:none;appearance:none;text-align:left}input::-webkit-date-and-time-value{text-align:left;min-height:1.2em}input,select,textarea{width:100%;min-width:0;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--ib,var(--bg));color:var(--it,var(--tx));color-scheme:var(--ics,inherit);font-size:15px}
 .chk{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--tx);padding:9px 0;margin:0}.chk input{width:auto}
 .mh{margin:14px 0 6px;padding:5px 10px;border-left:4px solid var(--ac);background:var(--ib,var(--bg));color:var(--it,var(--tx));--mu:var(--imu);font-weight:700;border-radius:4px}.mh:first-child{margin-top:0}.mh span{font-weight:400;color:var(--mu);font-size:13px}
@@ -44,8 +44,8 @@ input[type=date]{min-width:0;max-width:100%;height:40px;-webkit-appearance:none;
 .win{color:var(--win);font-weight:600}.lose{color:var(--lose);font-weight:600}
 .tw{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:15px;white-space:nowrap}
-th,td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--bd)}
-th:first-child,td:first-child{text-align:left}
+th,td{padding:8px 3px;text-align:right;border-bottom:1px solid var(--bd)}
+th:first-child,td:first-child{text-align:left;padding-left:0}th:last-child,td:last-child{padding-right:0}
 th{color:var(--tx);font-weight:400;font-size:15px}
 .g{border-bottom:1px solid var(--bd);padding:10px 0}.g:last-child{border:0}
 .meta{font-size:12px;color:var(--mu)}
@@ -70,7 +70,7 @@ span.t{cursor:default}
 .bar{height:6px;border-radius:3px;background:var(--bd);overflow:hidden;min-width:50px}
 .bar i{display:block;height:100%;background:var(--ac)}
 .ml{margin-top:6px}.ml .mrow{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 0;border-top:1px solid var(--bd)}.ml .mrow:first-child{border-top:0}.mname{min-width:0;overflow-wrap:anywhere}
-.lh{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mu);margin-bottom:3px}.plus{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;padding:0;border:1px solid var(--ac);background:transparent;color:var(--ac);border-radius:5px;font-size:13px;line-height:1;cursor:pointer;flex:none}.plus.on{background:var(--ac);color:var(--act)}h2.lh2{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.fhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.fhead h2{margin:0}.mixc{padding:4px 12px;border:1px solid var(--bd);border-radius:10px;font-size:15px;cursor:pointer}.mixc input{width:18px;height:18px;margin:0}.pnw{min-width:0}.pnw .pc{height:38px}.ib{display:inline-flex;align-items:center;justify-content:center;padding:5px 9px}.addin{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.addin input{flex:1 1 150px}
+.lh{display:flex;align-items:center;gap:6px;font-size:15px;color:var(--mu);margin-bottom:4px}.plus{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;padding:0;border:1px solid var(--ac);background:transparent;color:var(--ac);border-radius:5px;font-size:13px;line-height:1;cursor:pointer;flex:none}.plus.on{background:var(--ac);color:var(--act)}h2.lh2{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.fhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.fhead h2{margin:0}.mixc{padding:4px 12px;border:1px solid var(--bd);border-radius:10px;font-size:15px;cursor:pointer}.mixc input{width:18px;height:18px;margin:0}.pnw{min-width:0}.pnw .pc{height:38px}.ib{display:inline-flex;align-items:center;justify-content:center;padding:5px 9px}.addin{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.addin input{flex:1 1 150px}
 </style>
 </head>
 <body>
@@ -306,7 +306,7 @@ function renderStat(){
   h+='<div class="card"><h2>牌咖總戰績</h2>'+tbl(head,agg(all.filter(function(r){return okN(r.n)}),function(r){return r.n}).map(function(a){return rowOf(a,a.k)}))+'<div class="meta" style="margin-top:6px">勝率＝贏錢場數 ÷ 出賽場數</div></div>';K("pl");
   var cm=mo!=="all"?mo:today().slice(0,7),cmr=all.filter(function(r){return r.ym===cm&&okN(r.n)});
   h+='<div class="card"><h2>當月總戰績（'+cm.slice(0,4)+' 年 '+Number(cm.slice(5))+' 月）</h2>'+(cmr.length?tbl(["牌咖"].concat(H),agg(cmr,function(r){return r.n}).map(function(a){return rowOf(a,a.k)})):'<div class="meta" style="font-size:15px">無</div>')+'</div>';K("all");
-  h+='<div class="card"><h2>'+esc(me)+' · 與各牌咖同桌的輸贏'+ylab+'</h2>'+(ol.length?tbl(["牌咖","同桌場數","我贏","我的勝率","我的輸贏","對方輸贏"],ol.map(function(o){return [esc(o.k),o.n,o.w,pct(o.w,o.n),'<span class="'+cls(o.net)+'">'+money(o.net)+'</span>','<span class="'+cls(o.on)+'">'+money(o.on)+'</span>']})):'<div class="meta">這段期間沒有同桌紀錄</div>')+'<div class="meta" style="margin-top:6px">每場只記每人的總輸贏，所以這裡是「跟這位同桌時」的成績，不是兩人之間實際的對賭金額。</div></div>';K("opp");
+  h+='<div class="card"><h2>'+esc(me)+' · 與各牌咖同桌的輸贏'+ylab+'</h2>'+(ol.length?tbl(["牌咖","同桌","我贏","勝率","我的輸贏","對方輸贏"],ol.map(function(o){return [esc(o.k),o.n,o.w,pct(o.w,o.n),'<span class="'+cls(o.net)+'">'+money(o.net)+'</span>','<span class="'+cls(o.on)+'">'+money(o.on)+'</span>']})):'<div class="meta">這段期間沒有同桌紀錄</div>')+'<div class="meta" style="margin-top:6px">每場只記每人的總輸贏，所以這裡是「跟這位同桌時」的成績，不是兩人之間實際的對賭金額。</div></div>';K("opp");
   var DEF_ORD=["me","yrs","mon","loc","bt","ft","all","pl","opp"],have=cards.map(function(c){return c[0]}),ord=(ui.order||[]).filter(function(k){return have.indexOf(k)>=0});
   DEF_ORD.forEach(function(k,i){if(have.indexOf(k)<0||ord.indexOf(k)>=0)return;var j=-1;for(var q=i-1;q>=0;q--){j=ord.indexOf(DEF_ORD[q]);if(j>=0)break;}ord.splice(j+1,0,k);});
   var cm={};cards.forEach(function(c){cm[c[0]]=c[1]});
@@ -1007,22 +1007,24 @@ function renderFate(){
   o+='</select><select id="fm"><option value="">月</option>';for(i=1;i<=12;i++)o+='<option value="'+i+'"'+(+fate.m===i?' selected':'')+'>'+i+' 月</option>';
   var dim=fate.y&&fate.m?new Date(+fate.y,+fate.m,0).getDate():31;o+='</select><select id="fd"><option value="">日</option>';for(i=1;i<=dim;i++)o+='<option value="'+i+'"'+(+fate.d===i?' selected':'')+'>'+i+' 日</option>';
   o+='</select></div><label style="margin-top:10px">測算日期</label><input type="date" id="fdy" value="'+(fate.day||today())+'"><div class="meta" style="margin-top:8px">資料只存在這個瀏覽器，不會放進備份檔。</div></div>';
-  if(!(fate.sex&&fate.y&&fate.m&&fate.d)){el.innerHTML=o+'<div class="card meta">選好性別和出生年月日，就會算出今天的打牌方位和幸運物。</div>';return;}
+  var fcard=function(k,h){var c=(ui.col||{})[k];return h.replace('<div class="card">','<div class="card dc'+(c?' col':'')+'" data-ck="'+k+'"><button type="button" class="ctg" data-cg="'+k+'" aria-label="收合／展開" title="收合／展開"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block"><path d="M6 15l6-6 6 6"/></svg></button><span class="dh">☰</span>');};
+  if(!(fate.sex&&fate.y&&fate.m&&fate.d)){el.innerHTML=fcard("fme",o)+'<div class="card meta">選好性別和出生年月日，就會算出今天的打牌方位和幸運物。</div>';return;}
   var R=calcFate(),cells=["西北","北","東北","西","","東","西南","南","東南"];
-  var fc={};o2=o;o='';o+='<div class="card"><h2>'+esc((fate.day||today()))+' 牌桌運勢</h2><div class="meta">'+R.sx+'年生・'+R.sun+'座・'+(fate.bt?fate.bt+' 型・':'')+'日主'+R.dm+'・命卦'+R.kua+'・今日'+R.today+'日</div>';
+  var fc={};o2=o;o='';o+='<div class="card"><h2>'+esc((fate.day||today()))+' 牌桌運勢</h2><div class="meta" style="font-size:15px;line-height:1.6">'+R.sx+'年生・'+R.sun+'座・'+(fate.bt?fate.bt+' 型・':'')+'日主'+R.dm+'・命卦'+R.kua+'・今日'+R.today+'日</div>';
   o+='<div class="fst">'+"★★★★★".slice(0,R.star)+'<span>'+"★★★★★".slice(R.star)+'</span></div><div style="text-align:center;margin-bottom:6px">'+STARTXT[R.star]+'</div>';
   o+='<div class="fz">'+cells.map(function(c){if(!c)return '<div class="c">我</div>';return '<div class="'+(c===R.best?'b':c===R.second?'g2':c===R.bad?'x':'')+'">'+c+'</div>'}).join("")+'</div>';
   o+='<div class="fl"><b>最佳方位</b><span class="fbig">'+R.best+'</span></div><div class="fl"><b>次佳方位</b><span>'+R.second+'</span></div><div class="fl"><b>避開方位</b><span style="color:var(--lose)">'+R.bad+'</span></div>';
-  o+='<div class="meta" style="margin-top:6px">上北下南。坐下時面朝最佳方位，或挑房間裡那一側的座位。</div></div>';fc.luck=o;o='';
-  o+='<div class="card"><h2>今日幸運</h2><div class="fl"><b>幸運色</b><span><i class="swc" style="background:'+R.color[1]+'"></i>'+R.color[0]+'</span></div><div class="fl"><b>幸運小物</b><span>'+R.item+'</span></div><div class="fl"><b>幸運飲料</b><span>'+R.drink[0]+'<br><b>'+R.drink[1]+'</b>・'+R.sweet+R.ice+'</span></div><div class="row" style="margin-top:8px"><button class="btn sec sm" type="button" data-a="drk"'+(R.rn>=DRK_MAX?' disabled':'')+'>'+(R.rn>=DRK_MAX?'已換 '+DRK_MAX+' 次':'附近沒有這家？換一家（剩 '+(DRK_MAX-R.rn)+' 次）')+'</button></div><div class="meta" style="margin-top:6px">幸運五行：'+R.le+'。'+R.lr+'。每次換的飲料都符合今天的幸運五行；飲料取自各店常駐菜單，實際品項以門市為準。</div></div>';fc.lucky=o;o='';
+  o+='<div class="meta" style="margin-top:8px;font-size:15px;line-height:1.6">上北下南。坐下時面朝最佳方位，或挑房間裡那一側的座位。</div></div>';fc.luck=o;o='';
+  o+='<div class="card"><h2>今日幸運</h2><div class="fl"><b>幸運色</b><span><i class="swc" style="background:'+R.color[1]+'"></i>'+R.color[0]+'</span></div><div class="fl"><b>幸運小物</b><span>'+R.item+'</span></div><div class="fl"><b>幸運飲料</b><span>'+R.drink[0]+'<br><b>'+R.drink[1]+'</b>・'+R.sweet+R.ice+'</span></div><div class="row" style="margin-top:8px"><button class="btn sec sm" type="button" data-a="drk"'+(R.rn>=DRK_MAX?' disabled':'')+'>'+(R.rn>=DRK_MAX?'已換 '+DRK_MAX+' 次':'附近沒有這家？換一家（剩 '+(DRK_MAX-R.rn)+' 次）')+'</button></div><div class="meta" style="margin-top:8px;font-size:15px;line-height:1.6">幸運五行：'+R.le+'。'+R.lr+'。每次換的飲料都符合今天的幸運五行；飲料取自各店常駐菜單，實際品項以門市為準。</div></div>';fc.lucky=o;o='';
   o+='<div class="card"><h2>怎麼算出來的</h2>'+R.lines.map(function(l){return '<div class="fl"><b>'+l[0]+'</b><span style="text-align:left">'+l[1]+'</span></div>'}).join("")+'<div class="meta" style="margin-top:6px">以上為趣味參考，不準不要打作者。出生時辰未納入，紫微、八字為簡化算法；年份以立春（2/4）為界。</div></div>';fc.how=o;
-  var DEF=["luck","lucky","how"],ord=(ui.fo||[]).filter(function(k){return DEF.indexOf(k)>=0});DEF.forEach(function(k){if(ord.indexOf(k)<0)ord.push(k)});
-  el.innerHTML=o2+ord.map(function(k){return fc[k].replace('<div class="card">','<div class="card dc" data-ck="'+k+'"><span class="dh">☰</span>')}).join("");
+  fc.fme=o2;var DEF=["fme","luck","lucky","how"],ord=(ui.fo||[]).filter(function(k){return DEF.indexOf(k)>=0});if(ord.indexOf("fme")<0)ord.unshift("fme");DEF.forEach(function(k){if(ord.indexOf(k)<0)ord.push(k)});
+  el.innerHTML=ord.map(function(k){return fcard(k,fc[k])}).join("");
 }
 $("fate").onchange=function(e){var t=e.target;if(t.id==="fsx")fate.sex=t.value;else if(t.id==="fbt")fate.bt=t.value;else if(t.id==="fy")fate.y=t.value;else if(t.id==="fm")fate.m=t.value;else if(t.id==="fd")fate.d=t.value;else if(t.id==="fdy")fate.day=t.value;else return;fate.rf=0;
   if(fate.y&&fate.m&&fate.d){var mx=new Date(+fate.y,+fate.m,0).getDate();if(+fate.d>mx)fate.d=String(mx);}
   saveFate();renderFate();};
 $("fate").onclick=function(e){var b=e.target.closest("button[data-a=drk]");if(!b||b.disabled)return;var R=calcFate();if(fate.rk!==R.key){fate.rk=R.key;fate.rf=0;}if(fate.rf<DRK_MAX){fate.rf++;renderFate();}};
+$("fate").addEventListener("click",function(e){var b=e.target.closest(".ctg");if(!b)return;var k=b.dataset.cg,c=b.closest(".dc");ui.col=ui.col||{};if(ui.col[k])delete ui.col[k];else ui.col[k]=1;c.classList.toggle("col",!!ui.col[k]);saveUi();});
 sortable($("fate"),".dc",".dh",function(){ui.fo=[].map.call($("fate").querySelectorAll(".dc"),function(x){return x.dataset.ck});saveUi();});
 sortable($("cal"),".dc",".dh",function(){ui.co=[].map.call($("cal").querySelectorAll(".dc"),function(x){return x.dataset.ck});saveUi();});
 $("cal").addEventListener("click",function(e){var b=e.target.closest(".ctg");if(!b)return;var k=b.dataset.cg,c=b.closest(".dc");ui.col=ui.col||{};if(ui.col[k])delete ui.col[k];else ui.col[k]=1;c.classList.toggle("col",!!ui.col[k]);saveUi();});
