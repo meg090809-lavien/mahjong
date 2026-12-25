@@ -43,10 +43,10 @@ input[type=date]{min-width:0;max-width:100%;height:40px;-webkit-appearance:none;
 .warn{color:var(--lose)}
 .win{color:var(--win);font-weight:600}.lose{color:var(--lose);font-weight:600}
 .tw{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}
-th,td{padding:7px 8px;text-align:right;border-bottom:1px solid var(--bd)}
+table{width:100%;border-collapse:collapse;font-size:15px;white-space:nowrap}
+th,td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--bd)}
 th:first-child,td:first-child{text-align:left}
-th{color:var(--mu);font-weight:500;font-size:12px}
+th{color:var(--tx);font-weight:400;font-size:15px}
 .g{border-bottom:1px solid var(--bd);padding:10px 0}.g:last-child{border:0}
 .meta{font-size:12px;color:var(--mu)}
 .pl{display:flex;flex-wrap:wrap;gap:4px 14px;margin:4px 0}
@@ -814,27 +814,27 @@ function sortable(box,itemSel,handleSel,onDone){
 }
 var FFL=[["sys","系統預設","手機或電腦內建字體",""],
 ["nst","思源黑體","端正清楚，最好讀","g:Noto+Sans+TC:wght@400;700","Noto Sans TC"],
-["nsr","思源宋體","書本感明體，正式典雅","g:Noto+Serif+TC:wght@400;700","Noto Serif TC"],
-["wk","霞鶩文楷","楷書風，溫柔有手寫感","g:LXGW+WenKai+TC:wght@400;700","LXGW WenKai TC"],
 ["wkm","霞鶩文楷等寬","文楷等寬版，數字對齊","g:LXGW+WenKai+Mono+TC:wght@400;700","LXGW WenKai Mono TC"],
 ["ias","芫荽","手寫筆記風，輕鬆可愛","g:Iansui","Iansui"],
 ["hun","粉圓","圓滾滾的圓體，活潑","g:Huninn","Huninn"],
+["hcq","寒蟬全圓體","圓潤飽滿，比粉圓更圓","n:hcqyt@2.0.0/dist/ChillRoundFRegular","寒蝉全圆体"],
+["hcm","寒蟬半圓體","半圓角，斯文好讀","u:fonts/hcbyt","ChillRoundM"],
+["swh","獅尾半月字體","不圓也不方，「十」像手裏劍","u:fonts/swhm/r|fonts/swhm/b","SweiHalfMoonTC"],
 ["cgr","昭源圓體","圓體，比粉圓俐落","g:Chiron+GoRound+TC:wght@400;700","Chiron GoRound TC"],
 ["chh","昭源黑體","現代感黑體，較方正","g:Chiron+Hei+HK:wght@400;700","Chiron Hei HK"],
-["chs","昭源宋體","明體，古典筆畫","g:Chiron+Sung+HK:wght@400;700","Chiron Sung HK"],
-["cac","仙人掌明體","古籍風明體，很有個性","g:Cactus+Classical+Serif","Cactus Classical Serif"],
 ["cho","朱古力黑體","復古港風黑體","g:Chocolate+Classical+Sans","Chocolate Classical Sans"],
 ["mkg","霞鶩漫黑","麥克筆風黑體，有朝氣","g:LXGW+Marker+Gothic","LXGW Marker Gothic"],
-["nzs","霞鶩新致宋","清秀的新式宋體","n:lxgw-neo-zhi-song@2.0.0/dist/LXGWNeoZhiSong","LXGW Neo ZhiSong"],
 ["hwm","匯文明朝體","懷舊鉛字印刷感","n:hwmct@3.0.0/dist/汇文明朝体","Huiwen-mincho"],
 ["cub","俐方體 11 號","點陣像素風，像電玩","n:cubic@3.0.0/dist/Cubic","Cubic 11"],
 ["xl","小賴字體","可愛手寫圓體","n:xiaolai@3.0.0/dist/Xiaolai","Xiaolai SC"],
 ["yoz","悠哉字體","輕鬆隨性的手寫圓體","n:yozai@3.0.0/dist/Yozai-Regular","Yozai"],
-["pk","隨峰體","硬筆手寫，俐落瀟灑","n:sft@3.0.0/dist/随峰体","The Peak Font 隨峰體 Beta"],
-["wr","寫字體","鋼筆手寫，自然工整","n:the-write-right-font@2.0.0/dist/the-write-right-font-2023_0401","The Write Right Font"]];
+["wr","寫字體","鋼筆手寫，自然工整","n:the-write-right-font@2.0.0/dist/the-write-right-font-2023_0401","The Write Right Font"],
+["jhw","清松手寫體","原子筆手寫，圓潤好讀","u:fonts/jhw1","JasonHandwriting1"],
+["nk","內海字體","圓潤可愛的手寫風","u:fonts/nk","NaikaiTC"]];
 var SYSF='-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
-function ffHref(f){if(!f[3])return "";var t=f[3].slice(2);return f[3][0]==="g"?"https://fonts.googleapis.com/css2?family="+t+"&display=swap":"https://cdn.jsdelivr.net/npm/@chinese-fonts/"+encodeURI(t)+"/result.css";}
-function ffLoad(f){if(!f||!f[3])return;var id="ff-"+f[0];if(document.getElementById(id))return;var l=document.createElement("link");l.rel="stylesheet";l.id=id;l.href=ffHref(f);document.head.appendChild(l);}
+var FFB="https://meg090809-lavien.github.io/mahjong/";
+function ffHrefs(f){if(!f[3])return [];var t=f[3].slice(2),k=f[3][0];if(k==="u")return t.split("|").map(function(p){return FFB+p+"/result.css"});return [k==="g"?"https://fonts.googleapis.com/css2?family="+t+"&display=swap":"https://cdn.jsdelivr.net/npm/@chinese-fonts/"+encodeURI(t)+"/result.css"];}
+function ffLoad(f){if(!f||!f[3])return;ffHrefs(f).forEach(function(h,i){var id="ff-"+f[0]+(i?"-"+i:"");if(document.getElementById(id))return;var l=document.createElement("link");l.rel="stylesheet";l.id=id;l.href=h;document.head.appendChild(l);});}
 function ffGet(id){return FFL.filter(function(x){return x[0]===id})[0]||FFL[0]}
 function ffStack(f){return f[4]?'"'+f[4]+'",'+SYSF:SYSF}
 function applyFf(){var f=ffGet(ui.ff);ffLoad(f);document.documentElement.style.setProperty("--ff",ffStack(f));}
